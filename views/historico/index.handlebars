@@ -1,0 +1,91 @@
+{{> alertas}}
+
+<!-- Filtro por pessoa -->
+<div class="filtro-form">
+    <div class="form-grupo">
+        <label for="pessoa_id">Filtrar por pessoa</label>
+        <select id="pessoa_id" name="pessoa_id" onchange="filtrarPessoa(this.value)">
+            <option value="">— Todas as pessoas —</option>
+            {{#each pessoas}}
+            <option value="{{this.id}}" {{#ifEqual ../pessoaFiltro (toString this.id)}}selected{{/ifEqual}}>
+                {{this.nome}} ({{this.tipo_doc}}: {{this.documento}})
+            </option>
+            {{/each}}
+        </select>
+    </div>
+    {{#if pessoaSelecionada}}
+    <a href="/historico" class="btn btn-neutro">&#x2715; Limpar filtro</a>
+    {{/if}}
+</div>
+
+{{#if pessoaSelecionada}}
+<p style="color:#374151;font-size:14px;margin-bottom:16px;">
+    Exibindo histórico de: <strong>{{pessoaSelecionada.nome}}</strong>
+    ({{pessoaSelecionada.tipo_doc}}: {{pessoaSelecionada.documento}})
+</p>
+{{/if}}
+
+<div class="tabela-container">
+    <div class="tabela-header">
+        <h3>
+            {{#if pessoaSelecionada}}
+                Histórico de {{pessoaSelecionada.nome}}
+            {{else}}
+                Todos os Registros
+            {{/if}}
+            ({{registros.length}})
+        </h3>
+    </div>
+
+    {{#if registros.length}}
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Pessoa</th>
+                <th>Documento</th>
+                <th>Tipo</th>
+                <th>Data / Hora</th>
+                <th>Observação</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each registros}}
+            <tr>
+                <td>{{this.id}}</td>
+                <td><strong>{{this.pessoa_nome}}</strong></td>
+                <td>{{this.pessoa_documento}}</td>
+                <td>
+                    {{#ifEqual this.tipo "ENTRADA"}}
+                        <span class="badge badge-entrada">&#x2192; Entrada</span>
+                    {{else}}
+                        <span class="badge badge-saida">&#x2190; Saída</span>
+                    {{/ifEqual}}
+                </td>
+                <td>{{this.data_hora}}</td>
+                <td>{{#if this.observacao}}{{this.observacao}}{{else}}<span style="color:#94a3b8">—</span>{{/if}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+    {{else}}
+    <p class="tabela-vazia">
+        {{#if pessoaSelecionada}}
+            Nenhum registro encontrado para {{pessoaSelecionada.nome}}.
+        {{else}}
+            Nenhum registro de acesso ainda. <a href="/acessos">Registre o primeiro acesso.</a>
+        {{/if}}
+    </p>
+    {{/if}}
+</div>
+
+<script>
+// Redireciona ao selecionar pessoa no filtro
+function filtrarPessoa(id) {
+    if (id) {
+        window.location.href = '/historico?pessoa_id=' + id;
+    } else {
+        window.location.href = '/historico';
+    }
+}
+</script>

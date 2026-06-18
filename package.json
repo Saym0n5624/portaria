@@ -1,0 +1,18 @@
+{
+  "name": "portaria",
+  "version": "1.0.0",
+  "description": "Sistema de Controle de Portaria — MVC com Node.js + Express + SQLite",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "keywords": ["portaria", "controle-acesso", "mvc"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "better-sqlite3": "^12.8.0",
+    "express": "^5.2.1",
+    "express-handlebars": "^8.0.1",
+    "method-override": "^3.0.0"
+  }
+}

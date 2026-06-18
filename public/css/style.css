@@ -1,0 +1,503 @@
+/* ============================================================
+   style.css — Estilos do Sistema de Controle de Portaria
+   Layout: sidebar fixa + área de conteúdo principal
+   Paleta: tons de azul escuro e cinza, limpo e profissional
+   ============================================================ */
+
+/* ---------- Reset e base ---------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 15px;
+    background-color: #f0f2f5;
+    color: #333;
+    display: flex;
+    min-height: 100vh;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+    width: 230px;
+    min-height: 100vh;
+    background-color: #1e293b;
+    color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+}
+
+.sidebar-logo {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid #334155;
+}
+
+.sidebar-logo h1 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #f1f5f9;
+    line-height: 1.3;
+}
+
+.sidebar-logo span {
+    font-size: 12px;
+    color: #94a3b8;
+    display: block;
+    margin-top: 2px;
+}
+
+.sidebar-nav {
+    padding: 16px 0;
+    flex: 1;
+}
+
+.nav-section-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    padding: 12px 20px 6px;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    color: #cbd5e1;
+    font-size: 14px;
+    transition: background 0.15s, color 0.15s;
+    border-left: 3px solid transparent;
+}
+
+.sidebar-nav a:hover {
+    background-color: #334155;
+    color: #f1f5f9;
+    text-decoration: none;
+}
+
+.sidebar-nav a.ativo {
+    background-color: #1d4ed8;
+    color: #fff;
+    border-left-color: #60a5fa;
+    font-weight: 600;
+}
+
+.sidebar-nav a .icone {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid #334155;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* ---------- Conteúdo principal ---------- */
+.main {
+    margin-left: 230px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.topbar {
+    background-color: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.content {
+    padding: 28px;
+    flex: 1;
+}
+
+/* ---------- Alertas ---------- */
+.alerta {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    border: 1px solid transparent;
+}
+
+.alerta-sucesso {
+    background-color: #f0fdf4;
+    border-color: #86efac;
+    color: #166534;
+}
+
+.alerta-erro {
+    background-color: #fef2f2;
+    border-color: #fca5a5;
+    color: #991b1b;
+}
+
+/* ---------- Cards de estatísticas ---------- */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.card-numero {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1;
+}
+
+.card-label {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 6px;
+}
+
+.card-azul   .card-numero { color: #2563eb; }
+.card-verde  .card-numero { color: #16a34a; }
+.card-laranja .card-numero { color: #d97706; }
+
+/* ---------- Tabelas ---------- */
+.tabela-container {
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.tabela-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.tabela-header h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    background-color: #f8fafc;
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tbody tr {
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.1s;
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+tbody td {
+    padding: 11px 16px;
+    font-size: 14px;
+    color: #374151;
+    vertical-align: middle;
+}
+
+.tabela-vazia {
+    text-align: center;
+    padding: 40px 20px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* ---------- Badges de status ---------- */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-entrada, .badge-dentro {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.badge-saida, .badge-fora {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.badge-nunca {
+    background-color: #f1f5f9;
+    color: #64748b;
+}
+
+/* ---------- Botões ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.15s, background 0.15s;
+    text-decoration: none;
+}
+
+.btn:hover {
+    opacity: 0.88;
+    text-decoration: none;
+}
+
+.btn-primario {
+    background-color: #2563eb;
+    color: #fff;
+}
+
+.btn-sucesso {
+    background-color: #16a34a;
+    color: #fff;
+}
+
+.btn-perigo {
+    background-color: #dc2626;
+    color: #fff;
+}
+
+.btn-aviso {
+    background-color: #d97706;
+    color: #fff;
+}
+
+.btn-neutro {
+    background-color: #e2e8f0;
+    color: #374151;
+}
+
+.btn-sm {
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+.btn-grande {
+    padding: 12px 24px;
+    font-size: 15px;
+}
+
+/* ---------- Formulários ---------- */
+.form-card {
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    padding: 28px;
+    max-width: 520px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.form-grupo {
+    margin-bottom: 18px;
+}
+
+.form-grupo label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+.form-grupo input,
+.form-grupo select,
+.form-grupo textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #1e293b;
+    background: #fff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+}
+
+.form-grupo input:focus,
+.form-grupo select:focus,
+.form-grupo textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-grupo textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.form-acoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+/* ---------- Tela de acessos (cards de pessoas) ---------- */
+.pessoas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.pessoa-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pessoa-card-info h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.pessoa-card-info p {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.pessoa-card-acoes {
+    display: flex;
+    gap: 8px;
+}
+
+.pessoa-card-acoes form {
+    flex: 1;
+}
+
+.pessoa-card-acoes .btn {
+    width: 100%;
+    justify-content: center;
+}
+
+/* ---------- Filtro de histórico ---------- */
+.filtro-form {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    background: #fff;
+    padding: 16px 20px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.filtro-form .form-grupo {
+    margin-bottom: 0;
+    flex: 1;
+    min-width: 200px;
+}
+
+/* ---------- Página de erro ---------- */
+.erro-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.erro-container h2 {
+    font-size: 22px;
+    color: #dc2626;
+    margin-bottom: 10px;
+}
+
+.erro-container p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+/* ---------- Responsivo básico ---------- */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        position: relative;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    body {
+        flex-direction: column;
+    }
+}

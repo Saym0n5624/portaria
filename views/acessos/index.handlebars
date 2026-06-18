@@ -1,0 +1,87 @@
+{{> alertas}}
+
+{{#if status.length}}
+<p style="color:#64748b;font-size:14px;margin-bottom:16px;">
+    Selecione uma pessoa abaixo para registrar entrada ou saída.
+    Os botões disponíveis dependem do status atual de cada pessoa.
+</p>
+
+<div class="pessoas-grid">
+    {{#each status}}
+    <div class="pessoa-card">
+        <div class="pessoa-card-info">
+            <h4>{{this.nome}}</h4>
+            <p>{{this.tipo_doc}}: {{this.documento}}</p>
+            <p style="margin-top:6px;">
+                {{#if this.ultimo_tipo}}
+                    {{#ifEqual this.ultimo_tipo "ENTRADA"}}
+                        <span class="badge badge-dentro">&#x1F7E2; Dentro</span>
+                        <span style="font-size:12px;color:#64748b;margin-left:6px;">desde {{this.ultima_data_hora}}</span>
+                    {{else}}
+                        <span class="badge badge-fora">&#x1F534; Fora</span>
+                        <span style="font-size:12px;color:#64748b;margin-left:6px;">saiu em {{this.ultima_data_hora}}</span>
+                    {{/ifEqual}}
+                {{else}}
+                    <span class="badge badge-nunca">Nunca acessou</span>
+                {{/if}}
+            </p>
+        </div>
+
+        <div class="pessoa-card-acoes">
+            {{! Botão de ENTRADA: disponível se a pessoa está Fora ou nunca acessou }}
+            {{#if this.ultimo_tipo}}
+                {{#ifEqual this.ultimo_tipo "SAIDA"}}
+                    <form action="/acessos/entrada" method="POST" style="flex:1">
+                        <input type="hidden" name="pessoa_id" value="{{this.id}}">
+                        <button type="submit" class="btn btn-sucesso" style="width:100%;justify-content:center;">
+                            &#x2192; Entrada
+                        </button>
+                    </form>
+                {{else}}
+                    <button class="btn btn-neutro" style="flex:1;justify-content:center;cursor:not-allowed;opacity:0.5;" disabled title="Já está dentro">
+                        &#x2192; Entrada
+                    </button>
+                {{/ifEqual}}
+            {{else}}
+                {{! Nunca acessou: pode entrar }}
+                <form action="/acessos/entrada" method="POST" style="flex:1">
+                    <input type="hidden" name="pessoa_id" value="{{this.id}}">
+                    <button type="submit" class="btn btn-sucesso" style="width:100%;justify-content:center;">
+                        &#x2192; Entrada
+                    </button>
+                </form>
+            {{/if}}
+
+            {{! Botão de SAÍDA: disponível apenas se a pessoa está Dentro }}
+            {{#if this.ultimo_tipo}}
+                {{#ifEqual this.ultimo_tipo "ENTRADA"}}
+                    <form action="/acessos/saida" method="POST" style="flex:1">
+                        <input type="hidden" name="pessoa_id" value="{{this.id}}">
+                        <button type="submit" class="btn btn-perigo" style="width:100%;justify-content:center;">
+                            &#x2190; Saída
+                        </button>
+                    </form>
+                {{else}}
+                    <button class="btn btn-neutro" style="flex:1;justify-content:center;cursor:not-allowed;opacity:0.5;" disabled title="Já está fora">
+                        &#x2190; Saída
+                    </button>
+                {{/ifEqual}}
+            {{else}}
+                {{! Nunca acessou: não pode sair }}
+                <button class="btn btn-neutro" style="flex:1;justify-content:center;cursor:not-allowed;opacity:0.5;" disabled title="Nunca entrou">
+                    &#x2190; Saída
+                </button>
+            {{/if}}
+        </div>
+    </div>
+    {{/each}}
+</div>
+
+{{else}}
+<div class="tabela-container">
+    <p class="tabela-vazia">
+        Nenhuma pessoa cadastrada ainda.<br>
+        <a href="/pessoas/novo" class="btn btn-primario" style="margin-top:12px;display:inline-flex;">&#x2795; Cadastrar Primeira Pessoa</a>
+    </p>
+</div>
+{{/if}}

@@ -1,0 +1,47 @@
+{{> alertas}}
+
+<div class="form-card">
+    <!-- Se metodo for PUT, usa method-override para simular DELETE/PUT via POST -->
+    <form action="{{acao}}{{#ifEqual metodo 'PUT'}}?_method=PUT{{/ifEqual}}" method="POST">
+
+        <div class="form-grupo">
+            <label for="nome">Nome Completo *</label>
+            <input
+                type="text"
+                id="nome"
+                name="nome"
+                placeholder="Ex: João da Silva"
+                value="{{#if pessoa}}{{pessoa.nome}}{{/if}}"
+                required
+                autofocus
+            >
+        </div>
+
+        <div class="form-grupo">
+            <label for="tipo_doc">Tipo de Documento *</label>
+            <select id="tipo_doc" name="tipo_doc">
+                <option value="CPF" {{#ifEqual pessoa.tipo_doc "CPF"}}selected{{/ifEqual}}>CPF</option>
+                <option value="RG"  {{#ifEqual pessoa.tipo_doc "RG"}}selected{{/ifEqual}}>RG</option>
+            </select>
+        </div>
+
+        <div class="form-grupo">
+            <label for="documento">Número do Documento *</label>
+            <input
+                type="text"
+                id="documento"
+                name="documento"
+                placeholder="Ex: 123.456.789-00"
+                value="{{#if pessoa}}{{pessoa.documento}}{{/if}}"
+                required
+            >
+        </div>
+
+        <div class="form-acoes">
+            <button type="submit" class="btn btn-primario">
+                {{#ifEqual metodo 'PUT'}}&#x1F4BE; Salvar Alterações{{else}}&#x2795; Cadastrar Pessoa{{/ifEqual}}
+            </button>
+            <a href="/pessoas" class="btn btn-neutro">Cancelar</a>
+        </div>
+    </form>
+</div>

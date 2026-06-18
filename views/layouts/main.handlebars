@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{titulo}} — Portaria</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h1>&#x1F3E2; Portaria</h1>
+            <span>Controle de Acesso</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-section-title">Principal</p>
+            <a href="/">
+                <span class="icone">&#x1F4CA;</span> Painel
+            </a>
+
+            <p class="nav-section-title">Pessoas</p>
+            <a href="/pessoas">
+                <span class="icone">&#x1F465;</span> Listar Pessoas
+            </a>
+            <a href="/pessoas/novo">
+                <span class="icone">&#x2795;</span> Cadastrar Pessoa
+            </a>
+
+            <p class="nav-section-title">Acessos</p>
+            <a href="/acessos">
+                <span class="icone">&#x1F6AA;</span> Entrada / Saída
+            </a>
+            <a href="/historico">
+                <span class="icone">&#x1F4CB;</span> Histórico
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Sistema de Portaria v1.0
+        </div>
+    </aside>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main class="main">
+        <div class="topbar">
+            <h2>{{titulo}}</h2>
+        </div>
+
+        <div class="content">
+            {{{body}}}
+        </div>
+    </main>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

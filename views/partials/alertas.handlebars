@@ -1,0 +1,13 @@
+{{#if mensagem}}
+<div class="alerta alerta-sucesso">
+    &#x2714; {{mensagem}}
+    <button class="alerta-fechar" style="float:right;background:none;border:none;cursor:pointer;font-size:16px;color:inherit;">&#x2715;</button>
+</div>
+{{/if}}
+
+{{#if erro}}
+<div class="alerta alerta-erro">
+    &#x26A0; {{erro}}
+    <button class="alerta-fechar" style="float:right;background:none;border:none;cursor:pointer;font-size:16px;color:inherit;">&#x2715;</button>
+</div>
+{{/if}}

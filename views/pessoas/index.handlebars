@@ -1,0 +1,49 @@
+{{> alertas}}
+
+<div class="tabela-container">
+    <div class="tabela-header">
+        <h3>Pessoas Cadastradas ({{pessoas.length}})</h3>
+        <a href="/pessoas/novo" class="btn btn-primario btn-sm">&#x2795; Nova Pessoa</a>
+    </div>
+
+    {{#if pessoas.length}}
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nome</th>
+                <th>Tipo</th>
+                <th>Documento</th>
+                <th>Cadastrado em</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each pessoas}}
+            <tr>
+                <td>{{this.id}}</td>
+                <td><strong>{{this.nome}}</strong></td>
+                <td>{{this.tipo_doc}}</td>
+                <td>{{this.documento}}</td>
+                <td>{{this.criado_em}}</td>
+                <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <a href="/pessoas/{{this.id}}/editar" class="btn btn-aviso btn-sm">&#x270E; Editar</a>
+                    <a href="/historico?pessoa_id={{this.id}}" class="btn btn-neutro btn-sm">&#x1F4CB; Histórico</a>
+
+                    <!-- Formulário de exclusão (método DELETE via method-override) -->
+                    <form action="/pessoas/{{this.id}}?_method=DELETE" method="POST"
+                          onsubmit="return confirmarExclusao('{{this.nome}}')">
+                        <button type="submit" class="btn btn-perigo btn-sm">&#x1F5D1; Remover</button>
+                    </form>
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+    {{else}}
+    <p class="tabela-vazia">
+        Nenhuma pessoa cadastrada ainda.<br>
+        <a href="/pessoas/novo" class="btn btn-primario" style="margin-top:12px;display:inline-flex;">&#x2795; Cadastrar Primeira Pessoa</a>
+    </p>
+    {{/if}}
+</div>

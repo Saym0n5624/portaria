@@ -1,0 +1,66 @@
+{{> alertas}}
+
+<!-- Cards de estatísticas -->
+<div class="cards-grid">
+    <div class="card card-azul">
+        <div class="card-numero">{{stats.totalPessoas}}</div>
+        <div class="card-label">Pessoas Cadastradas</div>
+    </div>
+    <div class="card card-verde">
+        <div class="card-numero">{{stats.dentroAgora}}</div>
+        <div class="card-label">Dentro Agora</div>
+    </div>
+    <div class="card card-laranja">
+        <div class="card-numero">{{stats.totalRegistros}}</div>
+        <div class="card-label">Total de Registros</div>
+    </div>
+</div>
+
+<!-- Tabela de status atual -->
+<div class="tabela-container">
+    <div class="tabela-header">
+        <h3>Status Atual das Pessoas</h3>
+        <a href="/acessos" class="btn btn-primario btn-sm">&#x1F6AA; Registrar Acesso</a>
+    </div>
+
+    {{#if status.length}}
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nome</th>
+                <th>Documento</th>
+                <th>Status</th>
+                <th>Último Acesso</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each status}}
+            <tr>
+                <td>{{this.id}}</td>
+                <td><strong>{{this.nome}}</strong></td>
+                <td>{{this.tipo_doc}}: {{this.documento}}</td>
+                <td>
+                    {{#if this.ultimo_tipo}}
+                        {{#ifEqual this.ultimo_tipo "ENTRADA"}}
+                            <span class="badge badge-dentro">Dentro</span>
+                        {{else}}
+                            <span class="badge badge-fora">Fora</span>
+                        {{/ifEqual}}
+                    {{else}}
+                        <span class="badge badge-nunca">Nunca acessou</span>
+                    {{/if}}
+                </td>
+                <td>{{#if this.ultima_data_hora}}{{this.ultima_data_hora}}{{else}}—{{/if}}</td>
+                <td>
+                    <a href="/historico?pessoa_id={{this.id}}" class="btn btn-neutro btn-sm">Histórico</a>
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+    {{else}}
+    <p class="tabela-vazia">Nenhuma pessoa cadastrada ainda. <a href="/pessoas/novo">Cadastre a primeira pessoa.</a></p>
+    {{/if}}
+</div>
